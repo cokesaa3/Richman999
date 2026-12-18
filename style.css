@@ -86,36 +86,36 @@ button:active:not(:disabled){filter:brightness(.94);box-shadow:inset 0 1px 3px #
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 /* Neubrutalist refresh: warm paper, orange actions, ink borders and offset shadows. */
-:root{--bg:#FFFDF5;--panel:#fff;--ink:#211a14;--muted:#655b50;--line:#211a14;--green:#FFA552;--green-dark:#f28d38;--green-soft:#fff0dc;--shadow:4px 4px 0 #17120e}
+:root{--bg:#FFFDF5;--panel:#fff;--ink:#000000;--muted:#655b50;--line:#000000;--green:#FFA552;--green-dark:#f28d38;--green-soft:#fff0dc;--shadow:4px 4px 0 #000000}
 body{background:var(--bg);color:var(--ink)}
 .sidebar,.topbar,.dialog,.mobile-nav{background:#FFFDF5}
-.sidebar{border-right:3px solid #17120e}
-.topbar{border-bottom:3px solid #17120e}
-.brand-mark{background:#FFA552;color:#17120e;border:3px solid #17120e;border-radius:8px}
+.sidebar{border-right:3px solid #000000}
+.topbar{border-bottom:3px solid #000000}
+.brand-mark{background:#FFA552;color:#000000;border:3px solid #000000;border-radius:8px}
 .brand-dot{color:#e47721}
-.nav-item{border:2px solid transparent;border-radius:8px;color:#40362d}
-.nav-item.active{background:#ffe0b9;border-color:#17120e;color:#17120e;box-shadow:3px 3px 0 #17120e}
+.nav-item{border:2px solid transparent;border-radius:8px;color:#000000}
+.nav-item.active{background:#ffe0b9;border-color:#000000;color:#000000;box-shadow:3px 3px 0 #000000}
 .primary-button,.sell-button,.secondary-button,.icon-button,.more-button,.layout-toggle button,.stat-card,.panel,.sidebar-bottom,.product-thumb,.dialog,.calc-keys button{border:3px solid #17120e;border-radius:8px;box-shadow:4px 4px 0 #17120e}
-.primary-button{background:#FFA552;color:#17120e;font-weight:700}
+.primary-button{background:#FFA552;color:#000000;font-weight:700}
 .primary-button:hover{background:#ffb66f;transform:translate(2px,2px);box-shadow:2px 2px 0 #17120e}
-.sell-button{background:#fff0dc;color:#24190f}
+.sell-button{background:#fff0dc;color:#000000}
 .sell-button:hover{background:#ffd39f}
-.secondary-button,.icon-button,.more-button,.layout-toggle button{background:#fff;color:#211a14}
-.stat-card,.panel{background:#fff;border-color:#17120e;box-shadow:4px 4px 0 #17120e}
+.secondary-button,.icon-button,.more-button,.layout-toggle button{background:#fff;color:#000000}
+.stat-card,.panel{background:#fff;border-color:#000000;box-shadow:4px 4px 0 #000000}
 .stat-top,.stat-note,.page-heading p,.panel-heading p,.eyebrow{color:#655b50}
 .mint,.lavender,.peach{background:#ffe1bd;color:#49301c;border:2px solid #17120e;border-radius:7px}
-.product-row{border-top:2px solid #211a14}
-.product-thumb{background:#ffe8cc;color:#24190f}
+.product-row{border-top:2px solid #000000}
+.product-thumb{background:#ffe8cc;color:#000000}
 .product-thumb.image-sell{border:3px solid #17120e}
 .recent-row,.history-row,.saved-topping-row,.topping-option{border-color:#211a14}
 .recent-amount,.product-price,.cost-summary b,.topping-option b,.topping-row b{color:#87440f}
-.sale-summary,.calc-display,.cost-summary{background:#fff6e8;border:3px solid #17120e;border-radius:8px;box-shadow:3px 3px 0 #17120e}
+.sale-summary,.calc-display,.cost-summary{background:#fff6e8;border:3px solid #000000;border-radius:8px;box-shadow:3px 3px 0 #000000}
 .dialog{background:#FFFDF5}
-.dialog input,.dialog select,.unit-form input{border:2px solid #211a14;border-radius:7px;background:#fff}
+.dialog input,.dialog select,.unit-form input{border:2px solid #000000;border-radius:7px;background:#fff;color:#000000}
 .dialog-actions{gap:12px}
 .mobile-nav{border-top:3px solid #17120e;box-shadow:0 -3px 0 #17120e}
 .mobile-nav .nav-item.active{background:#ffe0b9}
-.toast{background:#211a14;border:2px solid #211a14;border-radius:8px;box-shadow:4px 4px 0 #FFA552}
+.toast{background:#000000;border:2px solid #000000;border-radius:8px;box-shadow:4px 4px 0 #FFA552}
 :focus-visible{outline:3px solid #d76513;outline-offset:3px}
 button{transition:transform .12s ease,box-shadow .12s ease,background-color .12s ease,color .12s ease}
 button:active:not(:disabled){transform:translate(2px,2px);box-shadow:2px 2px 0 #17120e;filter:none}
