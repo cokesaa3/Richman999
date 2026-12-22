@@ -35,26 +35,5 @@ $('#csv').onclick=()=>{
   const data=[['วันที่','เวลา','สินค้า','topping','จำนวน','ยอดขาย','กำไรขั้นต้น','ช่องทาง'],...range().map(s=>[s.date,new Date(s.createdAt).toLocaleTimeString('th-TH'),s.name,(s.toppings||[]).map(t=>t.name).join(', '),s.qty,s.total,profit(s),s.method])];
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+data.map(r=>r.map(cell).join(',')).join('\r\n')],{type:'text/csv'}));a.download=`sales-${$('#from').value}-${$('#to').value}.csv`;a.click();
 };
-function renderCart(){
-  const total=sum(cart,c=>c.total);
-  $('#cartOpen').hidden=!cart.length;$('#cartOpen').textContent=`ตะกร้า ${sum(cart,c=>c.qty)} ชิ้น ${baht(total)}`;
-  $('#cartList').innerHTML=cart.map((c,i)=>`<div class="saved-topping-row"><span>${escapeHtml(c.name)} × ${c.qty} ${escapeHtml(c.toppings.map(t=>t.name).join(', '))}</span><b>${baht(c.total)}</b><button type="button" data-i="${i}" aria-label="นำออก">×</button></div>`).join('')+`<p><b>รวม ${baht(total)}</b></p>`;
-}
-$('#confirmSale').textContent='ใส่ตะกร้า';
-$('#confirmSale').onclick=()=>{
-  const p=selectedProduct;
-  if(sum(cart.filter(c=>c.productId===p.id),c=>c.qty)+saleQty>p.stock){toast('สต็อกไม่พอ');return}
-  cart.push({productId:p.id,name:p.name,icon:p.icon||iconFor(p.name),price:p.price,cost:Number(p.cost)||0,toppings:selectedToppings.map(t=>({...t})),qty:saleQty,total:(p.price+extra(selectedToppings))*saleQty});
-  closeDialog('saleDialog');renderCart();toast('ใส่ตะกร้าแล้ว');
-};
-$('#cartOpen').onclick=()=>openDialog('cartDialog');
-$('#cartList').onclick=e=>{const b=e.target.closest('[data-i]');if(b){cart.splice(+b.dataset.i,1);renderCart()}};
-$('#checkout').onclick=()=>{
-  if(!cart.length)return;
-  const short=cart.find(c=>(state.products.find(p=>p.id===c.productId)?.stock??0)<sum(cart.filter(x=>x.productId===c.productId),x=>x.qty));
-  if(short){toast('สต็อกไม่พอ: '+short.name);return}
-  const orderId=crypto.randomUUID(),method=$('#cartMethod').value,total=sum(cart,c=>c.total);
-  cart.forEach(c=>{state.products.find(p=>p.id===c.productId).stock-=c.qty;state.sales.push({...c,id:crypto.randomUUID(),orderId,method,date:todayKey(),createdAt:Date.now()})});
-  cart=[];renderCart();closeDialog('cartDialog');persist();toast('บันทึกการขายแล้ว '+baht(total));
-};
+
 if(state.sales.some(s=>s.image)){state.sales.forEach(s=>delete s.image);persist()}else render();
