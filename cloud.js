@@ -30,7 +30,7 @@ function listen(){
 }
 auth.onAuthStateChanged(async user=>{
   stops.forEach(s=>s());stops=[];root=null;
-  button.textContent=user?`ออกจากระบบ (${user.email})`:'เข้าสู่ระบบเพื่อซิงก์';
+  const email=$('#userEmail');email.hidden=!user;email.textContent=user?.email||'';button.textContent=user?'ออกจากระบบ':'เข้าสู่ระบบ';
   if(!user)return;
   try{
     const ref=db.collection('users').doc(user.uid),meta=await ref.collection('meta').doc('units').get();
