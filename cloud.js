@@ -47,7 +47,8 @@ auth.onAuthStateChanged(async user=>{
     localStorage.setItem('khaidee-owner',user.uid);listen();
   }catch(e){fail(e)}
 });
+auth.getRedirectResult().catch(fail);
 window.onPersist=push;
 button.hidden=false;
-button.onclick=()=>auth.currentUser?auth.signOut():auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(fail);
+button.onclick=()=>auth.currentUser?auth.signOut():auth.signInWithRedirect(new firebase.auth.GoogleAuthProvider());
 })();
