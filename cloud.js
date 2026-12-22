@@ -5,7 +5,7 @@ const auth=firebase.auth(),db=firebase.firestore(),names=['products','sales','co
 db.enablePersistence().catch(()=>{});
 let root=null,stops=[],known={};
 const clean=o=>JSON.parse(JSON.stringify(o));
-const fail=e=>{console.error(e);toast('ซิงก์ไม่สำเร็จ: '+(e.code||e.message))};
+const messages={'auth/operation-not-allowed':'Firebase ยังไม่ได้เปิดใช้การเข้าสู่ระบบด้วยอีเมลและรหัสผ่าน','auth/invalid-email':'รูปแบบอีเมลไม่ถูกต้อง','auth/user-not-found':'ไม่พบบัญชีนี้ ลองสร้างบัญชีก่อน','auth/wrong-password':'รหัสผ่านไม่ถูกต้อง','auth/invalid-credential':'อีเมลหรือรหัสผ่านไม่ถูกต้อง','auth/email-already-in-use':'อีเมลนี้มีบัญชีแล้ว ลองเข้าสู่ระบบ','auth/weak-password':'รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร','auth/too-many-requests':'ลองใหม่ภายหลัง เนื่องจากมีการลองเข้าสู่ระบบหลายครั้ง'};const fail=e=>{console.error(e);toast(messages[e.code]||('ซิงก์ไม่สำเร็จ: '+(e.code||e.message)))};
 function push(){
   if(!root)return;
   const ops=[];
@@ -47,8 +47,8 @@ auth.onAuthStateChanged(async user=>{
     localStorage.setItem('khaidee-owner',user.uid);listen();
   }catch(e){fail(e)}
 });
-auth.getRedirectResult().catch(fail);
+const authForm=$('#emailAuthForm');authForm.addEventListener('submit',async e=>{e.preventDefault();try{await auth.signInWithEmailAndPassword($('#authEmail').value.trim(),$('#authPassword').value);closeDialog('authDialog');authForm.reset()}catch(err){fail(err)}});$('#createAccount').onclick=async()=>{try{await auth.createUserWithEmailAndPassword($('#authEmail').value.trim(),$('#authPassword').value);closeDialog('authDialog');authForm.reset()}catch(err){fail(err)}};$('#resetPassword').onclick=async()=>{const email=$('#authEmail').value.trim();if(!email){toast('กรอกอีเมลก่อนเพื่อรับลิงก์ตั้งรหัสผ่านใหม่');$('#authEmail').focus();return}try{await auth.sendPasswordResetEmail(email);toast('ส่งลิงก์ตั้งรหัสผ่านใหม่แล้ว');}catch(err){fail(err)}};
 window.onPersist=push;
 button.hidden=false;
-button.onclick=()=>auth.currentUser?auth.signOut():auth.signInWithRedirect(new firebase.auth.GoogleAuthProvider());
+button.onclick=()=>auth.currentUser?auth.signOut():openDialog('authDialog');
 })();
