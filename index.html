@@ -13,7 +13,7 @@
       <a class="brand" href="#" aria-label="ขายดี หน้าหลัก"><img class="brand-mark brand-image" src="2.png" alt=""><span>ขายดี<span class="brand-dot">.</span></span></a>
       <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="true">☰ เมนู <span>ย่อ/ขยาย</span></button><div class="nav-links" id="navLinks"><div class="side-label">WORKSPACE</div>
       <button class="nav-item active" data-view="dashboard"><span class="nav-icon">▦</span> ภาพรวม</button>
-      <button class="nav-item" data-view="products"><span class="nav-icon">◫</span> สินค้าของฉัน</button>
+      <button class="nav-item" data-view="products"><span class="nav-icon">◫</span> สินค้าของฉัน</button><button class="nav-item" data-view="recipes"><span class="nav-icon">▤</span> สูตรสินค้า</button>
       <button class="nav-item" data-view="costs"><span class="nav-icon">฿</span> ต้นทุน</button>
       <button class="nav-item" data-view="history"><span class="nav-icon">↗</span> ประวัติการขาย</button>
       <button class="nav-item" data-view="report"><span class="nav-icon">▤</span> รายงาน</button>
@@ -21,7 +21,7 @@
     </aside>
 
     <main class="main-content">
-      <header class="topbar"><div class="mobile-brand"><img class="brand-mark brand-image" src="2.png" alt="">ขายดี<span class="brand-dot">.</span></div><div class="topbar-right"><span class="today" id="today"></span><button class="icon-button" id="calculatorOpen" title="เปิดเครื่องคิดเลข" aria-label="เปิดเครื่องคิดเลข"><img src="1.png" alt=""></button><div class="avatar">ม</div></div></header>
+      <header class="topbar"><div class="mobile-brand"><img class="brand-mark brand-image" src="2.png" alt="">ขายดี<span class="brand-dot">.</span></div><div class="topbar-right"><span class="today" id="today"></span><button class="icon-button" id="calculatorOpen" title="เปิดเครื่องคิดเลข" aria-label="เปิดเครื่องคิดเลข"><img src="1.png" alt=""></button><button type="button" class="primary-button sync-button" id="login" hidden>เข้าสู่ระบบเพื่อซิงก์</button></div></header>
       <section class="page-heading"><div><div class="eyebrow">ร้านค้าของฉัน <span>•</span> <span id="headingDate"></span></div><h1 id="pageTitle">ภาพรวม</h1><p id="pageSubtitle">สรุปการขายและจัดการสินค้าของคุณ</p></div><div><button class="primary-button" id="addCostOpen" style="display:none"><span>＋</span> เพิ่มต้นทุน</button><button class="primary-button" id="addProductOpen"><span>＋</span> เพิ่มสินค้า</button></div></section>
 
       <section class="stats-grid" id="statsGrid">
@@ -37,7 +37,7 @@
         <div class="panel products-panel"><div class="panel-heading"><div><h2 id="listTitle">สินค้าพร้อมขาย</h2><p>แตะรูปสินค้าเพื่อบันทึกการขาย</p></div><div class="panel-actions"><div class="layout-toggle" id="layoutToggle" role="group" aria-label="รูปแบบรายการสินค้า"><button type="button" data-layout="list" aria-label="มุมมอง List" aria-pressed="true">☰</button><button type="button" data-layout="grid" aria-label="มุมมอง Grid" aria-pressed="false">▦</button></div><button class="text-button" id="seeAll">ดูสินค้าทั้งหมด <span>→</span></button><button class="text-button danger-text" id="deleteSelectedSales" style="display:none">ลบที่เลือก</button><button class="text-button danger-text" id="clearHistory" style="display:none">ล้างประวัติการขาย</button></div></div><div class="product-list" id="productList"></div></div>
         <div class="panel recent-panel"><div class="panel-heading"><div><h2>รายการล่าสุด</h2><p>การขายที่บันทึกล่าสุด</p></div><button class="more-button" id="historyLink" aria-label="ดูประวัติ">···</button></div><div class="recent-list" id="recentList"></div></div>
       </section>
-      <footer>ข้อมูลบันทึกไว้ในอุปกรณ์นี้ <span>·</span> ขายดี © 2026<br><button type="button" class="text-button" id="exportBackup">ดาวน์โหลดไฟล์สำรองข้อมูล</button> <button type="button" class="primary-button sync-button" id="login" hidden>เข้าสู่ระบบเพื่อซิงก์</button></footer>
+      <footer>ข้อมูลบันทึกไว้ในอุปกรณ์นี้ <span>·</span> ขายดี © 2026<br><button type="button" class="text-button" id="exportBackup">ดาวน์โหลดไฟล์สำรองข้อมูล</button></footer>
     </main>
   </div>
 
