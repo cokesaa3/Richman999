@@ -1,6 +1,6 @@
 // วางค่าจาก Firebase console > Project settings > Your apps > Web app
 window.FIREBASE_CONFIG = {
-  apiKey: "[redacted]",
+  apiKey: "AIzaSyC8iO0kePyEIyhmWSByeUvptXtwLBUXetY",
   authDomain: "kaideenaja.vercel.app",
   databaseURL: "https://khiadee-default-rtdb.asia-southeast1.firebasedatabase.app",
   projectId: "khiadee",
