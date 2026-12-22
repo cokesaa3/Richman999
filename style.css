@@ -121,3 +121,11 @@ button{transition:transform .12s ease,box-shadow .12s ease,background-color .12s
 button:active:not(:disabled){transform:translate(2px,2px);box-shadow:2px 2px 0 #17120e;filter:none}
 @media(max-width:700px){.mobile-nav{background:#FFFDF5}.panel,.stat-card{box-shadow:3px 3px 0 #17120e}.primary-button,.sell-button,.secondary-button{box-shadow:3px 3px 0 #17120e}}
 @media(prefers-reduced-motion:reduce){button{transition:none!important}}
+
+[hidden]{display:none!important}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:12px 0}
+.filters input,.filters select{font:inherit;padding:9px 12px;border:1px solid #ddd;border-radius:10px}
+.filters input[type=search]{flex:1;min-width:180px}
+.low-stock{padding:12px 16px;margin:12px 0;border:1px solid #e0a100;border-radius:12px;background:#fff4cc;color:#6b4b00}
+.report{padding:20px}
+.cart-button{position:fixed;right:20px;bottom:90px;z-index:5}
