@@ -136,12 +136,12 @@ button:active:not(:disabled){transform:translate(2px,2px);box-shadow:2px 2px 0 #
 
 .auth-actions{display:flex;flex-wrap:wrap;gap:8px}.auth-actions button{flex:1 1 auto}
 
-/* Dashboard & My Products: Neubrutalist square product-name badge replaces thumbnail */
-.product-list.name-card-view:not(.grid-view) .product-thumb.product-name-badge{width:38px;height:38px;min-width:38px;min-height:38px;padding:0;background:#ffe8cc;color:#000;border:3px solid #17120e;border-radius:8px;box-shadow:3px 3px 0 #17120e;display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;line-height:1;flex:none}
+/* Dashboard & My Products: Neubrutalist full-name badge replaces thumbnail */
+.product-list.name-card-view:not(.grid-view) .product-thumb.product-name-badge{width:auto;height:auto;min-width:38px;min-height:38px;max-width:100%;padding:7px 12px;background:#ffe8cc;color:#000;border:3px solid #17120e;border-radius:8px;box-shadow:3px 3px 0 #17120e;display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;line-height:1.25;text-align:center;white-space:normal;overflow-wrap:anywhere;flex:0 1 auto}
 .product-list.name-card-view .product-thumb.product-name-badge:hover{background:#ffd7a8}
 .product-list.name-card-view .product-thumb.product-name-badge .image-hint{display:none}
 .product-list.name-card-view .product-details b{font-size:16px;font-weight:700;line-height:1.25;color:#000;white-space:normal;overflow-wrap:anywhere}
-.product-list.name-card-view.grid-view .product-thumb.product-name-badge{grid-column:1/-1;width:100%;height:110px;max-height:110px;aspect-ratio:auto;padding:8px;background:#ffe8cc;color:#000;border:3px solid #17120e;border-radius:8px;box-shadow:3px 3px 0 #17120e;display:inline-flex;align-items:center;justify-content:center;font-size:32px;font-weight:700;line-height:1}
+.product-list.name-card-view.grid-view .product-thumb.product-name-badge{grid-column:1/-1;width:100%;min-height:38px;height:110px;max-height:110px;aspect-ratio:auto;padding:10px 12px;background:#ffe8cc;color:#000;border:3px solid #17120e;border-radius:8px;box-shadow:3px 3px 0 #17120e;display:inline-flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;line-height:1.25;text-align:center;white-space:normal;overflow-wrap:anywhere}
 .product-list.name-card-view.grid-view .product-details{grid-column:1;grid-row:2;align-self:center}
 .product-list.name-card-view.grid-view .product-price{grid-column:2;grid-row:2;align-self:center}
 
@@ -164,8 +164,8 @@ button:active:not(:disabled){transform:translate(2px,2px);box-shadow:2px 2px 0 #
 .product-list.products-view.grid-view .manage-toppings{flex:1 1 auto;text-align:center}
 @media(max-width:700px){
   .product-list.name-card-view .product-row{gap:9px;flex-wrap:wrap}
-  .product-list.name-card-view:not(.grid-view) .product-thumb.product-name-badge{width:38px;height:38px;min-width:38px;min-height:38px;font-size:14px}
-  .product-list.name-card-view.grid-view .product-thumb.product-name-badge{height:96px;max-height:96px;font-size:28px}
+  .product-list.name-card-view:not(.grid-view) .product-thumb.product-name-badge{width:auto;height:auto;min-width:38px;min-height:38px;font-size:15px}
+  .product-list.name-card-view.grid-view .product-thumb.product-name-badge{height:96px;max-height:96px;font-size:16px}
   .product-list.products-view .product-row{gap:10px}
   .product-list.products-view .product-actions{width:100%;justify-content:flex-end;flex-wrap:wrap}
   .product-list.products-view .edit-product-btn{font-size:13px;min-height:40px;padding:7px 13px}
