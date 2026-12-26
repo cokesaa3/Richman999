@@ -24,9 +24,16 @@ render=function(){
   if(!isReport)return;
   $('#pageTitle').textContent='รายงาน';$('#pageSubtitle').textContent='สรุปยอดขายตามช่วงวันที่';
   $('#statsGrid').style.display='none';$('#addProductOpen').style.display='none';
-  const a=range(),methods=['เงินสด','โอนเงิน','อื่น ๆ'],top={};
-  a.forEach(s=>top[s.name]=(top[s.name]||0)+s.qty);
-  $('#reportBody').innerHTML=rows([['ยอดขายรวม',baht(sum(a,s=>s.total))],['กำไรขั้นต้น',baht(sum(a,profit))],...methods.map(m=>[m,baht(sum(a.filter(s=>s.method===m),s=>s.total))])])+'<h3>สินค้าขายดี</h3>'+rows(Object.entries(top).sort((x,y)=>y[1]-x[1]).slice(0,10).map(([k,v])=>[k,v+' ชิ้น']));
+  const a=range(),methods=['เงินสด','โอนเงิน','อื่น ๆ'],top={},daily={};
+  a.forEach(s=>{
+    top[s.name]=(top[s.name]||0)+s.qty;
+    const d=daily[s.date]||(daily[s.date]={date:s.date,count:0,qty:0,total:0,profit:0});
+    d.count+=1;d.qty+=Number(s.qty||0);d.total+=Number(s.total||0);d.profit+=profit(s);
+  });
+  const fmtDate=d=>new Date(d+'T00:00:00').toLocaleDateString('th-TH',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+  const dailyList=Object.values(daily).sort((x,y)=>y.date.localeCompare(x.date));
+  const dailyHtml=dailyList.length?dailyList.map(d=>`<div class="product-row daily-row"><div class="product-details"><b>${escapeHtml(fmtDate(d.date))}</b><small>${d.count} รายการ · ${d.qty} ชิ้น · กำไรขั้นต้น ${baht(d.profit)}</small></div><div class="product-price">${baht(d.total)}</div></div>`).join(''):'<div class="empty-state">ไม่มีข้อมูลในช่วงวันที่นี้</div>';
+  $('#reportBody').innerHTML=rows([['ยอดขายรวม',baht(sum(a,s=>s.total))],['กำไรขั้นต้น',baht(sum(a,profit))],...methods.map(m=>[m,baht(sum(a.filter(s=>s.method===m),s=>s.total))])])+'<h3 class="report-section-title">สรุปยอดขายรายวัน</h3><div class="daily-summary-list">'+dailyHtml+'</div><h3 class="report-section-title">สินค้าขายดี</h3>'+rows(Object.entries(top).sort((x,y)=>y[1]-x[1]).slice(0,10).map(([k,v])=>[k,v+' ชิ้น']));
 };
 $('#q').oninput=$('#cat').onchange=$('#from').onchange=$('#to').onchange=()=>render();
 $('#from').value=todayKey().slice(0,8)+'01';$('#to').value=todayKey();
